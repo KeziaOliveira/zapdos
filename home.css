@@ -1,0 +1,354 @@
+/* Reset básico */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Rubik'; }
+body { margin: 0 ; font-family: 'Rubik', sans-serif; line-height: 1.6;}
+a { text-decoration: none; color: inherit; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+@font-face {
+  font-family: 'Rubik';
+  src: url('./assets/fonts/Rubik/static/Rubik-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  src: url('./assets/fonts/Rubik/static/Rubik-Bold.ttf') format('truetype');
+  font-weight: 700; 
+  font-style: normal;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #F0F0F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  z-index: 1000;
+  margin: 18px;
+  border-radius: 45px;
+}
+
+.logo-image { 
+  width: 20%;
+}
+
+.logo-cefete{
+  width: 12rem;
+  margin-right: 12rem;
+  display: flex;
+  place-self: anchor-center;
+}
+
+.header-nav {
+  display: flex;
+  flex-wrap: nowrap; 
+  gap: 18px; 
+  font-size: larger;
+  align-items: center;
+  padding-right: 8px;
+  transition: color 0.3s ease;
+}
+
+.header-text:hover {
+  color: #E4AF12;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: baseline;
+  color: #F0F0F0;
+  padding: 6rem 4rem;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0; 
+  filter: brightness(60%); 
+}
+
+.hero > *:not(video) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero p { 
+  font-size: 1.25rem; 
+  margin: 1.5rem 0 2rem;
+  padding-left: 18px; 
+}
+
+.hero button {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 25px;
+  background: #E4AF12;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+  transform: translateX(18px);
+}
+
+
+.hero button:hover {
+  background: #F0F0F0;
+}
+
+
+.brand-image {
+  width: 130%;
+}
+
+
+/* Sections */
+.sobre-projeto {
+  /* height: 80vh; */
+  padding: 4rem 0rem 4rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-project {
+  display: flex;
+}
+
+.about-project-text {
+  font-size: 1rem;
+}
+
+.about-project-text1,
+.about-project-text2,
+.about-project-text3 {
+  padding: 2rem;
+  margin-bottom: 1rem;
+  border: 2px solid #E4AF12;
+  border-radius: 18px;
+  transition: 
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    font-size 0.3s ease;
+  cursor: default;
+}
+
+.about-project-text1:hover,
+.about-project-text2:hover,
+.about-project-text3:hover {
+  transform: scale(1.05);
+  background: #E4AF12;
+  box-shadow: 0 10px 25px rgba(228, 175, 18, 0.4);
+}
+
+.about-project-text1::before,
+.about-project-text2::before,
+.about-project-text3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: radial-gradient(circle at top left, rgba(228,175,18,0.3), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.about-project-text1:hover::before,
+.about-project-text2:hover::before,
+.about-project-text3:hover::before {
+  opacity: 1;
+}
+
+.about-project-text > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.rolamento-imagem {
+  width: 30rem;
+}
+
+.buttons {
+  margin-left: -1rem;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 25px;
+  background: #E4AF12;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s, background 0.2s;
+  margin-left: 18px; 
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background: #243040;
+  color: #F0F0F0;
+}
+
+
+.sobre-projeto button {
+  padding: 1.25rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 25px;
+  background: #E4AF12;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  margin-left: 18px; 
+}
+
+.sobre-projeto button:hover {
+  transform: scale(1.05);
+  background: #243040;
+  color: #F0F0F0;
+}
+
+.sobre-nos {
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.member-image {
+  width: 70%;
+  aspect-ratio: 1 / 1; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2); 
+}
+
+.card {
+  position: relative;
+  background: #F0F0F0;
+  border-radius: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  color: #242B3D;
+  height: 320px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;   
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(228, 175, 18, 0.3);
+}
+
+
+.card-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.card-front {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card-back {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.card:hover .card-front {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.card:hover .card-back {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Imagem do card de integrantes */
+.card img {
+  width: 80%;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+  margin-bottom: 1rem;
+}
+
+/* Nome dos integrantes*/
+.card h3 {
+  color: #243040;
+  font-weight: 700;
+}
+
+/* Descrição sobre os integrantes*/
+.card p {
+  font-size: 0.9rem;
+  color: #242B3D;
+  line-height: 1.4;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: radial-gradient(circle at top left, rgba(59, 58, 53, 0.2), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+
+/* Footer */
+footer {
+  background: #243040;
+  color: #F0F0F0;
+  text-align: center;
+  padding: 2rem 1rem;
+}
